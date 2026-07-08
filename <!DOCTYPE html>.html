@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desvendando Fake News</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#74b9ff,#0984e3);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+p{
+    color:white;
+    margin-bottom:30px;
+}
+
+.container{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    width:260px;
+    height:320px;
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform .8s;
+    transform-style:preserve-3d;
+}
+
+.card.flipped .inner{
+    transform:rotateY(180deg);
+}
+
+.face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:15px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    backface-visibility:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+.front{
+    background:#e74c3c;
+    color:white;
+}
+
+.back{
+    background:#2ecc71;
+    color:white;
+    transform:rotateY(180deg);
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+small{
+    margin-top:15px;
+    opacity:.9;
+}
+</style>
+</head>
+<body>
+
+<h1>📰 Fake News ou Verdade?</h1>
+<p>Clique em uma carta para descobrir a verdade.</p>
+
+<div class="container">
+
+<div class="card" onclick="virar(this)">
+    <div class="inner">
+        <div class="face front">
+            <h2>❌ Fake News</h2>
+            <p>"Vacinas alteram o DNA das pessoas."</p>
+            <small>Clique para conferir.</small>
+        </div>
+
+        <div class="face back">
+            <h2>✅ Verdade</h2>
+            <p>As vacinas não alteram o DNA humano. Elas estimulam o sistema imunológico a reconhecer e combater doenças.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card" onclick="virar(this)">
+    <div class="inner">
+        <div class="face front">
+            <h2>❌ Fake News</h2>
+            <p>"Beber água com limão cura qualquer doença."</p>
+            <small>Clique para conferir.</small>
+        </div>
+
+        <div class="face back">
+            <h2>✅ Verdade</h2>
+            <p>Água com limão pode fazer parte de uma alimentação saudável, mas não cura doenças. Tratamentos devem ser orientados por profissionais de saúde.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card" onclick="virar(this)">
+    <div class="inner">
+        <div class="face front">
+            <h2>❌ Fake News</h2>
+            <p>"As mudanças climáticas são uma invenção."</p>
+            <small>Clique para conferir.</small>
+        </div>
+
+        <div class="face back">
+            <h2>✅ Verdade</h2>
+            <p>Há amplo consenso científico de que o clima está mudando e que as atividades humanas são a principal causa do aquecimento global observado.</p>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function virar(carta){
+    carta.classList.toggle("flipped");
+}
+</script>
+
+</body>
+</html>
